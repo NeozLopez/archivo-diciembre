@@ -110,9 +110,9 @@ window.ANNIVERSARY_DATA = {
   levels: [
     {
       id: "recuerdo",
-      title: "Nuestra primera película",
+      title: "¿Recuerdas cuál fue la primera película que vimos en el cine juntitos? Pista: fue en Oasis Coyoacán.",
       type: "choice",
-      prompt: "¿Cuál fue la primera película que vimos juntos en el cine?",
+      prompt: "",
       answer: "conjuro-4",
       options: [
         { value: "conjuro-4", label: "El conjuro 4: Últimos ritos" },
@@ -123,16 +123,37 @@ window.ANNIVERSARY_DATA = {
     },
     {
       id: "concierto",
-      title: "Nuestro primer concierto",
+      title: "¿Recuerdas cuando fuimos a nuestro primer concierto juntos? Ese día nos dimos nuestro primer beso de camino al concierto, pero ¿a quién fuimos a ver?",
       type: "choice",
-      prompt: "¿Cuál fue nuestro primer concierto juntos?",
+      prompt: "",
       answer: "bryndis-x-100-pre",
       options: [
-        { value: "bryndis-x-100-pre", label: "Bryndis x 100 pre" },
+        { value: "bryndis-x-100-pre", label: "Bryndis por siempre" },
         { value: "bryndis", label: "Bryndis" },
         { value: "liberacion", label: "Liberación" }
       ],
       successMessage: "Sí. Ese fue nuestro primer concierto juntos."
+    },
+    {
+      id: "karaoke",
+      title: "Uno de los momentos que más recuerdo fue cuando bailamos por primera vez en el karaoke. ¿Sabes cómo se llama el lugar a donde fuimos?",
+      type: "choice",
+      prompt: "",
+      answer: "dona-cuca",
+      options: [
+        { value: "el-piter", label: "El Piter" },
+        { value: "dona-cuca", label: "Doña Cuca" },
+        { value: "karaoke-coyoacan", label: "Karaoke Coyoacán" }
+      ],
+      successMessage: "Sí. Doña Cuca, donde bailamos por primera vez."
+    },
+    {
+      id: "amor",
+      title: "Última pregunta: del 1 al 10, ¿cuánto te amo?",
+      type: "range",
+      prompt: "",
+      answer: "10000",
+      successMessage: "Exacto. Diez no alcanza para medir todo lo que te amo."
     }
   ]
 };

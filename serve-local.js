@@ -2,7 +2,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const port = 8080;
+const requestedPort = process.argv[2] === undefined ? 8080 : Number(process.argv[2]);
 const root = __dirname;
 const types = {
   ".css": "text/css; charset=utf-8",
@@ -14,7 +14,7 @@ const types = {
   ".webp": "image/webp"
 };
 
-http.createServer((request, response) => {
+const server = http.createServer((request, response) => {
   const url = new URL(request.url, `http://${request.headers.host}`);
   const relativePath = url.pathname === "/" ? "/index.html" : url.pathname;
   const filePath = path.resolve(root, `.${decodeURIComponent(relativePath)}`);
@@ -32,4 +32,14 @@ http.createServer((request, response) => {
     response.writeHead(200, { "Content-Type": types[path.extname(filePath)] || "application/octet-stream" });
     response.end(content);
   });
-}).listen(port, () => console.log(`Sitio disponible en http://localhost:${port}`));
+});
+
+server.listen(requestedPort, () => {
+  const { port } = server.address();
+  const url = `http://localhost:${port}`;
+  console.log(`Sitio disponible en ${url}`);
+
+  if (process.env.OPEN_LOCAL_SITE === "1" && process.platform === "win32") {
+    require("child_process").exec(`start \"\" \"${url}\"`);
+  }
+});

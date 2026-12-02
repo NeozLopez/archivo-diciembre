@@ -71,13 +71,24 @@ window.Game = (() => {
         return;
       }
       const formMarkup = level.type === "choice"
-        ? `<form class="level-form"><fieldset><legend class="sr-only">Elige una respuesta</legend><div class="date-options">${shuffle(level.options).map(option => `<label><input type="radio" name="level-answer" value="${option.value}" required />${option.label}</label>`).join("")}</div><button class="continue-button">Descubrir</button></fieldset></form>`
-        : `<form class="answer"><input aria-label="Tu respuesta" required autocomplete="off" placeholder="Tu respuesta" /><button>Descubrir</button></form>`;
-      card.innerHTML = `<h2>${level.title}</h2><p>${level.prompt}</p>${formMarkup}`;
+        ? `<form class="level-form"><fieldset><legend class="sr-only">Elige una respuesta</legend><div class="date-options">${shuffle(level.options).map(option => `<label><input type="radio" name="level-answer" value="${option.value}" required />${option.label}</label>`).join("")}</div><button class="continue-button">Revisar mi respuesta</button></fieldset></form>`
+        : level.type === "range"
+          ? `<form class="love-range-form"><div class="love-range-form__value"><output data-range-value>1</output></div><input class="love-range" type="range" min="1" max="11" value="1" step="1" aria-label="Cuánto me amas" /><div class="love-range-form__scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span class="love-range-form__big-number">10 000</span></div><button class="continue-button">Revisar mi respuesta</button></form>`
+        : `<form class="answer"><input aria-label="Tu respuesta" required autocomplete="off" placeholder="Tu respuesta" /><button>Revisar mi respuesta</button></form>`;
+      card.innerHTML = `<h2>${level.title}</h2>${level.prompt ? `<p>${level.prompt}</p>` : ""}${formMarkup}`;
       const form = card.querySelector("form");
+      const range = form.querySelector(".love-range");
+      if (range) {
+        const output = form.querySelector("[data-range-value]");
+        range.addEventListener("input", () => {
+          const value = range.value === "11" ? "10 000" : range.value;
+          output.value = value;
+          output.textContent = value;
+        });
+      }
       form.addEventListener("submit", event => {
         event.preventDefault(); const input = card.querySelector("input");
-        const answer = level.type === "choice" ? card.querySelector("input:checked")?.value : input.value;
+        const answer = level.type === "choice" ? card.querySelector("input:checked")?.value : level.type === "range" && input.value === "11" ? "10000" : input.value;
         if (answer && normalize(answer) === normalize(level.answer)) {
           complete = [...complete, level.id];
           successDialog.showModal();

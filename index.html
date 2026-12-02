@@ -9,6 +9,11 @@
   </head>
   <body>
     <main class="site-shell">
+      <div class="paper-doodles" aria-hidden="true">
+        <div class="doodle-heart"><span>L + D</span></div>
+        <p class="doodle-date">14/12/2026</p>
+        <p class="doodle-signature">Mich y Diego <span>✦ ♡ ✦</span></p>
+      </div>
       <div id="music-player-slot"></div>
       <section id="experience" class="experience" aria-live="polite"></section>
     </main>
@@ -30,8 +35,7 @@
     <template id="loading-template">
       <section class="terminal-screen loading-screen">
         <p class="terminal-screen__status">[ ACCESO CONCEDIDO ]</p>
-        <h1>CARGANDO RECUERDOS</h1>
-        <p class="terminal-screen__copy">Preparando nuestra historia...</p>
+        <h1>CARGANDO</h1>
         <div class="loading-bar" aria-label="Progreso de carga"><span data-loading-bar></span></div>
         <p class="terminal-form__feedback loading-screen__status" data-loading-status>0%</p>
       </section>
@@ -47,7 +51,7 @@
             <legend class="sr-only">Elige una fecha</legend>
             <div class="date-options" data-options></div>
           </fieldset>
-          <button class="continue-button">Verificar respuesta</button>
+          <button class="continue-button">Revisar mi respuesta</button>
           <p class="feedback" data-feedback></p>
         </form>
         <dialog class="error-dialog" data-error-dialog>

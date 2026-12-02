@@ -21,7 +21,16 @@ button, input { font: inherit; }
     repeating-linear-gradient(to bottom, transparent 0, transparent 2rem, var(--line) 2rem, var(--line) calc(2rem + 1px));
   box-shadow: var(--shadow);
 }
+.paper-doodles { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; color: rgb(189 89 97 / 62%); font-family: "Segoe Print", "Bradley Hand", cursive; }
+.doodle-heart { position: absolute; top: .3rem; right: .9rem; width: 7.2rem; height: 6.6rem; transform: rotate(9deg); }
+.doodle-heart::before { content: "♡"; position: absolute; inset: 0; color: rgb(189 89 97 / 68%); font-family: Georgia, serif; font-size: 7.2rem; line-height: .86; }
+.doodle-heart span { position: absolute; z-index: 1; top: 2.65rem; left: 1.35rem; color: var(--rose); font-size: 1.05rem; font-weight: 700; letter-spacing: .04em; }
+.doodle-date { position: absolute; right: 1.35rem; bottom: 4.2rem; margin: 0; transform: rotate(-4deg); color: rgb(23 54 93 / 58%); font-size: 1rem; }
+.doodle-signature { position: absolute; right: 1.05rem; bottom: 1.15rem; margin: 0; transform: rotate(-2deg); color: rgb(189 89 97 / 70%); font-size: 1.1rem; }
+.doodle-signature span { display: block; margin-top: .2rem; font-family: Georgia, serif; font-size: .8rem; letter-spacing: .45rem; text-align: center; }
+.site-shell > :not(.paper-doodles) { position: relative; z-index: 1; }
 .site-shell--terminal { width: 100%; max-width: none; min-height: 100vh; margin: 0; padding: 1.5rem; color: #80ff9d; background-color: #020705; background-image: linear-gradient(rgb(44 255 122 / 6%) 1px, transparent 1px), linear-gradient(90deg, rgb(44 255 122 / 5%) 1px, transparent 1px), radial-gradient(circle at center, #0b2915 0, #020705 65%); background-size: 24px 24px, 24px 24px, auto; box-shadow: none; }
+.site-shell--terminal .paper-doodles { display: none; }
 .site-shell--unlocking .terminal-screen { animation: terminal-unlock .7s ease-in forwards; }
 .site-shell--letter-reveal { animation: letter-reveal .7s cubic-bezier(.2, .8, .2, 1) both; }
 .terminal-screen { display: grid; min-height: calc(100vh - 3rem); place-content: center; text-align: left; }
@@ -62,7 +71,9 @@ h1 { max-width: 640px; margin: 0 auto; font-size: clamp(2.7rem, 11vw, 5.7rem); f
 .date-options { display: grid; gap: .65rem; }
 .date-options label { display: flex; align-items: center; gap: .7rem; padding: .9rem 1rem; border: 1px dashed #8eafca; border-radius: .15rem; cursor: pointer; color: var(--muted); background: rgb(255 253 242 / 65%); }
 .date-options label:has(input:checked) { border-color: var(--rose); color: var(--ink); background: rgb(255 241 225 / 75%); }
-.continue-button { margin-top: 1rem; padding: .85rem 1rem; border: 1px solid var(--ink); border-radius: .15rem; color: #fff; background: var(--ink); cursor: pointer; }
+.continue-button { position: relative; margin-top: 1.2rem; padding: .8rem 1.15rem; border: 2px dashed var(--ink); border-radius: .7rem; color: var(--ink); background: rgb(255 253 242 / 88%); box-shadow: 3px 3px 0 rgb(189 89 97 / 52%); cursor: pointer; font-family: "Segoe Print", "Bradley Hand", cursive; font-size: 1rem; line-height: 1.15; transform: rotate(-.7deg); transition: transform .16s ease, box-shadow .16s ease, background .16s ease; }
+.continue-button:hover, .continue-button:focus-visible { outline: 0; color: #fffdf2; background: var(--rose); box-shadow: 4px 4px 0 rgb(23 54 93 / 58%); transform: translate(-1px, -1px) rotate(.45deg); }
+.continue-button:active { box-shadow: 1px 1px 0 rgb(23 54 93 / 58%); transform: translate(2px, 2px) rotate(.45deg); }
 .error-dialog, .success-dialog { width: min(100% - 2rem, 340px); padding: 2rem; border: 1px solid #9dbbd3; border-radius: .2rem; color: var(--ink); background-color: var(--paper); background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 2rem, var(--line) 2rem, var(--line) calc(2rem + 1px)); box-shadow: var(--shadow); text-align: center; }
 .error-dialog::backdrop, .success-dialog::backdrop { background: rgb(44 32 37 / 45%); }
 .error-dialog img, .success-dialog img { display: block; width: min(100%, 190px); margin: 0 auto 1.2rem; border-radius: .4rem; }
@@ -71,10 +82,12 @@ h1 { max-width: 640px; margin: 0 auto; font-size: clamp(2.7rem, 11vw, 5.7rem); f
 .memory-reveal img { display: block; width: 100%; max-height: 420px; border-radius: .45rem; object-fit: cover; }
 .memory-reveal figcaption { margin-top: 1.25rem; color: var(--muted); line-height: 1.6; }
 .album-card { overflow: hidden; }
-.album-cover { display: grid; min-height: min(64vh, 480px); place-content: center; padding: 2rem; border: 5px double #d2b270; color: #fffdf2; background: linear-gradient(135deg, #17365d, #0b213c); text-align: center; }
-.album-cover p { margin: 0 0 1rem; color: #e6cf9a; font-family: "Segoe Print", "Bradley Hand", cursive; }
-.album-cover h2 { margin: 0; color: inherit; font-size: clamp(2.2rem, 10vw, 4.2rem); }
-.album-cover .continue-button { border-color: #e6cf9a; color: #17365d; background: #fff7df; }
+.album-cover { position: relative; display: grid; min-height: min(64vh, 480px); place-content: center; overflow: hidden; padding: 2rem; border: 2px dashed #8eafca; border-radius: .8rem; color: var(--ink); background-color: #fffdf2; background-image: linear-gradient(to right, transparent 0, transparent 2.15rem, rgb(202 83 89 / 45%) 2.15rem, rgb(202 83 89 / 45%) 2.23rem, transparent 2.23rem), repeating-linear-gradient(to bottom, transparent 0, transparent 2rem, var(--line) 2rem, var(--line) calc(2rem + 1px)); box-shadow: 5px 5px 0 rgb(189 89 97 / 32%); text-align: center; }
+.album-cover::before { content: "♡"; position: absolute; top: .6rem; right: 1rem; color: rgb(189 89 97 / 55%); font-family: Georgia, serif; font-size: 6rem; line-height: 1; transform: rotate(10deg); }
+.album-cover::after { content: "L + D"; position: absolute; top: 3rem; right: 2.4rem; color: var(--rose); font-family: "Segoe Print", "Bradley Hand", cursive; font-size: .9rem; font-weight: bold; transform: rotate(8deg); }
+.album-cover p, .album-cover h2, .album-cover .continue-button { position: relative; z-index: 1; }
+.album-cover p { margin: 0 0 1rem; color: var(--rose); font-family: "Segoe Print", "Bradley Hand", cursive; font-size: 1.1rem; }
+.album-cover h2 { margin: 0; color: var(--ink); font-size: clamp(2.2rem, 10vw, 4.2rem); }
 .album { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.75rem; }
 .album-item { margin: 0; padding: .65rem .65rem 1rem; border: 1px solid #e6ded0; background: #fffefa; box-shadow: 0 10px 18px rgb(41 64 89 / 16%); transform: rotate(-1.2deg); }
 .album-item:nth-child(even) { transform: rotate(1.15deg); }
@@ -104,5 +117,16 @@ h1 { max-width: 640px; margin: 0 auto; font-size: clamp(2.7rem, 11vw, 5.7rem); f
 .answer input { width: 100%; min-width: 0; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .35rem; color: var(--ink); }
 .answer button { padding: .85rem 1rem; border: 0; border-radius: .35rem; color: #fff; background: var(--rose); cursor: pointer; }
 .feedback { min-height: 1.5rem; margin: 1rem 0 0; color: var(--rose); }
+.love-range-form { margin-top: 1.8rem; }
+.love-range-form__value { display: flex; align-items: baseline; justify-content: center; gap: .35rem; margin-bottom: .8rem; color: var(--rose); font-family: "Segoe Print", "Bradley Hand", cursive; }
+.love-range-form__value output { font-size: 2.5rem; line-height: 1; }
+.love-range-form__value span { color: var(--muted); font-size: 1rem; }
+.love-range { width: 100%; height: 1.5rem; margin: 0; appearance: none; background: transparent; cursor: pointer; }
+.love-range::-webkit-slider-runnable-track { height: .25rem; border-top: 2px dashed #8eafca; background: transparent; }
+.love-range::-webkit-slider-thumb { width: 1.35rem; height: 1.35rem; margin-top: -.6rem; appearance: none; border: 2px solid var(--rose); border-radius: 50%; background: var(--paper); box-shadow: 0 2px 4px rgb(41 64 89 / 22%); }
+.love-range::-moz-range-track { height: .25rem; border-top: 2px dashed #8eafca; background: transparent; }
+.love-range::-moz-range-thumb { width: 1.35rem; height: 1.35rem; border: 2px solid var(--rose); border-radius: 50%; background: var(--paper); box-shadow: 0 2px 4px rgb(41 64 89 / 22%); }
+.love-range-form__scale { display: grid; grid-template-columns: repeat(11, 1fr); align-items: start; margin-top: .1rem; color: var(--muted); font-family: Arial, sans-serif; font-size: .75rem; text-align: center; }
+.love-range-form__big-number { color: var(--rose); font-family: "Segoe Print", "Bradley Hand", cursive; font-size: .82rem; font-weight: bold; white-space: nowrap; transform: translateX(-.25rem) rotate(-4deg); }
 @media (min-width: 600px) { .countdown { grid-template-columns: repeat(4, 1fr); } }
-@media (max-width: 599px) { .site-shell { width: 100%; margin: 0; padding-inline: 2.65rem 1.25rem; } }
+@media (max-width: 599px) { .site-shell { width: 100%; margin: 0; padding-inline: 2.65rem 1.25rem; } .doodle-heart { top: .15rem; right: .15rem; transform: scale(.8) rotate(9deg); transform-origin: top right; } .doodle-date { right: .7rem; bottom: 4.2rem; font-size: .82rem; } .doodle-signature { right: .55rem; bottom: 1.15rem; font-size: .9rem; } }
