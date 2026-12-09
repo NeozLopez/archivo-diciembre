@@ -8,6 +8,7 @@
 }
 
 * { box-sizing: border-box; }
+html, body { overscroll-behavior-y: none; }
 body {
   min-width: 320px; margin: 0; color: var(--ink); background: #b8b09f;
   font-family: Georgia, "Times New Roman", serif;
@@ -28,6 +29,12 @@ button, input { font: inherit; }
 .doodle-date { position: absolute; right: 1.35rem; bottom: 4.2rem; margin: 0; transform: rotate(-4deg); color: rgb(23 54 93 / 58%); font-size: 1rem; }
 .doodle-signature { position: absolute; right: 1.05rem; bottom: 1.15rem; margin: 0; transform: rotate(-2deg); color: rgb(189 89 97 / 70%); font-size: 1.1rem; }
 .doodle-signature span { display: block; margin-top: .2rem; font-family: Georgia, serif; font-size: .8rem; letter-spacing: .45rem; text-align: center; }
+.doodle-sticker { position: absolute; width: clamp(8rem, 22vw, 11.5rem); height: auto; opacity: .16; filter: saturate(.9); }
+.doodle-sticker--pisa { top: 5.25rem; left: -3.5rem; transform: rotate(-11deg); }
+.doodle-sticker--venecia { top: 15rem; right: -4rem; transform: rotate(8deg); }
+.doodle-sticker--vaticano { top: 29rem; left: -4.25rem; transform: rotate(-7deg); }
+.doodle-sticker--roma { top: 43rem; right: -4.25rem; transform: rotate(9deg); }
+.doodle-sticker--edc { right: 2.25rem; bottom: 7.8rem; width: clamp(8.5rem, 24vw, 12rem); transform: rotate(-5deg); opacity: .13; }
 .site-shell > :not(.paper-doodles) { position: relative; z-index: 1; }
 .site-shell--terminal { width: 100%; max-width: none; min-height: 100vh; margin: 0; padding: 1.5rem; color: #80ff9d; background-color: #020705; background-image: linear-gradient(rgb(44 255 122 / 6%) 1px, transparent 1px), linear-gradient(90deg, rgb(44 255 122 / 5%) 1px, transparent 1px), radial-gradient(circle at center, #0b2915 0, #020705 65%); background-size: 24px 24px, 24px 24px, auto; box-shadow: none; }
 .site-shell--terminal .paper-doodles { display: none; }
@@ -95,6 +102,14 @@ h1 { max-width: 640px; margin: 0 auto; font-size: clamp(2.7rem, 11vw, 5.7rem); f
 .album-item img, .album-item video { display: block; width: 100%; aspect-ratio: 4 / 5; max-height: 460px; object-fit: cover; background: #20161b; }
 .album-item figcaption { margin-top: .8rem; padding-top: .7rem; border-top: 1px solid #d8e4ee; color: var(--ink); font-family: "Segoe Print", "Bradley Hand", cursive; font-size: .94rem; line-height: 1.35; }
 .album-page-number { margin: 1.5rem 0 0; color: var(--muted); font-family: "Segoe Print", "Bradley Hand", cursive; font-size: .9rem; text-align: center; }
+.final-letter { display: grid; min-height: calc(100vh - 6rem); place-content: center; padding: 2rem 0; }
+.final-letter__paper { position: relative; width: min(100%, 590px); overflow: hidden; padding: clamp(2rem, 8vw, 3.5rem); border: 2px dashed #8eafca; border-radius: .8rem; background-color: rgb(255 253 242 / 90%); background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 2rem, var(--line) 2rem, var(--line) calc(2rem + 1px)); box-shadow: 5px 5px 0 rgb(189 89 97 / 32%); }
+.final-letter__paper::before { content: "♡"; position: absolute; top: .25rem; right: 1rem; color: rgb(189 89 97 / 32%); font-family: Georgia, serif; font-size: 6rem; line-height: 1; transform: rotate(12deg); }
+.final-letter__paper p { position: relative; z-index: 1; max-width: 26rem; margin: 0 0 1.25rem; color: var(--ink); font-family: "Segoe Print", "Bradley Hand", cursive; font-size: clamp(1rem, 3.6vw, 1.2rem); line-height: 1.75; }
+.final-letter__salutation { color: var(--rose) !important; font-size: clamp(1.35rem, 5vw, 1.8rem) !important; }
+.final-letter__signature { margin-bottom: 1.5rem !important; color: var(--rose) !important; font-size: 1.25rem !important; }
+.final-letter__sticker { position: absolute; right: -3rem; bottom: -2.5rem; width: min(45%, 190px); opacity: .26; transform: rotate(-9deg); }
+.final-letter__paper .continue-button { position: relative; z-index: 2; }
 .photo-dialog { position: fixed; z-index: 30; inset: 0; display: grid; align-content: center; justify-items: center; gap: .75rem; padding: 1.25rem; background: rgb(20 35 53 / 78%); }
 .photo-dialog[hidden] { display: none; }
 .photo-dialog__close { justify-self: end; width: min(100%, 720px); border: 0; color: #fffdf2; background: transparent; cursor: pointer; font-size: 2rem; line-height: 1; text-align: right; }
@@ -129,4 +144,4 @@ h1 { max-width: 640px; margin: 0 auto; font-size: clamp(2.7rem, 11vw, 5.7rem); f
 .love-range-form__scale { display: grid; grid-template-columns: repeat(11, 1fr); align-items: start; margin-top: .1rem; color: var(--muted); font-family: Arial, sans-serif; font-size: .75rem; text-align: center; }
 .love-range-form__big-number { color: var(--rose); font-family: "Segoe Print", "Bradley Hand", cursive; font-size: .82rem; font-weight: bold; white-space: nowrap; transform: translateX(-.25rem) rotate(-4deg); }
 @media (min-width: 600px) { .countdown { grid-template-columns: repeat(4, 1fr); } }
-@media (max-width: 599px) { .site-shell { width: 100%; margin: 0; padding-inline: 2.65rem 1.25rem; } .doodle-heart { top: .15rem; right: .15rem; transform: scale(.8) rotate(9deg); transform-origin: top right; } .doodle-date { right: .7rem; bottom: 4.2rem; font-size: .82rem; } .doodle-signature { right: .55rem; bottom: 1.15rem; font-size: .9rem; } }
+@media (max-width: 599px) { .site-shell { width: 100%; margin: 0; padding-inline: 2.65rem 1.25rem; } .doodle-heart { top: .15rem; right: .15rem; transform: scale(.8) rotate(9deg); transform-origin: top right; } .doodle-date { right: .7rem; bottom: 4.2rem; font-size: .82rem; } .doodle-signature { right: .55rem; bottom: 1.15rem; font-size: .9rem; } .doodle-sticker { width: 7.25rem; opacity: .11; } .doodle-sticker--pisa { top: 4.5rem; left: -3.3rem; } .doodle-sticker--venecia { top: 14rem; right: -3.4rem; } .doodle-sticker--vaticano { top: 27rem; left: -3.25rem; } .doodle-sticker--roma { top: 39rem; right: -3.25rem; } .doodle-sticker--edc { right: .15rem; bottom: 7rem; width: 7.5rem; } }

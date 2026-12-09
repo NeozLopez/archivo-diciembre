@@ -3,6 +3,16 @@
   const root = document.querySelector("#experience");
   const shell = document.querySelector(".site-shell");
   const preloadedAssets = [];
+  let touchStartY = 0;
+
+  document.addEventListener("touchstart", (event) => {
+    touchStartY = event.touches[0]?.clientY ?? 0;
+  }, { passive: true });
+
+  document.addEventListener("touchmove", (event) => {
+    const touchY = event.touches[0]?.clientY ?? touchStartY;
+    if (window.scrollY <= 0 && touchY - touchStartY > 8) event.preventDefault();
+  }, { passive: false });
 
   function preloadImage(source) {
     return new Promise((resolve) => {
@@ -75,7 +85,15 @@
     shell.classList.remove("site-shell--terminal");
     root.replaceChildren();
     root.append(document.querySelector("#game-template").content.cloneNode(true));
-    window.Game.start(root, data.levels, data.album, () => showGate(true));
+    window.Game.start(root, data.levels, data.album, showFinalLetter);
+  }
+
+  function showFinalLetter() {
+    window.scrollTo(0, 0);
+    shell.classList.remove("site-shell--terminal");
+    root.replaceChildren();
+    root.append(document.querySelector("#final-letter-template").content.cloneNode(true));
+    root.querySelector("[data-final-restart]").addEventListener("click", () => showGate(true));
   }
 
   function showGate(showQuestionImmediately = false) {

@@ -43,7 +43,7 @@ window.Game = (() => {
         const photos = album.items.slice(start, start + pageSize);
         const albumItems = photos.map((item, index) => `<figure class="album-item ${item.className || ""}"><button class="album-item__open" type="button" data-album-index="${start + index}"><img src="${item.src}" alt="${item.alt}" /></button><figcaption>${item.caption}</figcaption></figure>`).join("");
         const isLastPage = start + pageSize >= album.items.length;
-        card.innerHTML = `<h2>${album.title}</h2><div class="album">${albumItems}</div><p class="album-page-number">Página ${page + 1} de ${Math.ceil(album.items.length / pageSize)}</p><button class="continue-button" type="button" data-album-next>${isLastPage ? "Volver a empezar" : "Siguiente página"}</button>`;
+        card.innerHTML = `<h2>${album.title}</h2><div class="album">${albumItems}</div><p class="album-page-number">Página ${page + 1} de ${Math.ceil(album.items.length / pageSize)}</p><button class="continue-button" type="button" data-album-next>${isLastPage ? "Leer mi carta" : "Siguiente página"}</button>`;
         card.querySelectorAll("[data-album-index]").forEach((button) => button.addEventListener("click", () => {
           const item = album.items[Number(button.dataset.albumIndex)];
           photoDialogImage.src = item.src;
