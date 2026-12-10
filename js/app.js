@@ -74,7 +74,7 @@
     const player = document.createElement("aside");
     player.id = "music-player";
     player.className = "music-player";
-    player.innerHTML = `<div class="music-player__top"><span>${data.music.title}</span><button type="button" aria-label="Cerrar reproductor">×</button></div><audio controls preload="metadata"><source src="${data.music.source}" type="audio/mpeg" />Tu navegador no puede reproducir este audio.</audio>`;
+    player.innerHTML = `<div class="music-player__top"><span>${data.music.title}</span><button type="button" aria-label="Cerrar reproductor">×</button></div><audio controls loop preload="metadata"><source src="${data.music.source}" type="audio/mpeg" />Tu navegador no puede reproducir este audio.</audio>`;
     const audio = player.querySelector("audio");
     player.querySelector("button").addEventListener("click", () => { audio.pause(); player.remove(); });
     document.querySelector("#music-player-slot").append(player);
@@ -155,7 +155,18 @@
     const form = root.querySelector("[data-password-form]");
     const input = root.querySelector("#access-password");
     const feedback = root.querySelector("[data-password-feedback]");
+    const errorDialog = root.querySelector("[data-password-error-dialog]");
+    const retryButton = root.querySelector("[data-password-retry]");
     input.focus();
+    retryButton.addEventListener("click", () => {
+      errorDialog.close();
+      form.reset();
+      input.focus();
+    });
+    errorDialog.addEventListener("close", () => {
+      form.reset();
+      input.focus();
+    });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       if (input.value === data.terminal.password) {
@@ -163,9 +174,8 @@
         shell.classList.add("site-shell--unlocking");
         window.setTimeout(showLoading, 700);
       } else {
-        feedback.textContent = "ACCESO DENEGADO";
-        form.reset();
-        input.focus();
+        feedback.textContent = "";
+        errorDialog.showModal();
       }
     });
   }

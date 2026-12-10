@@ -43,7 +43,8 @@ window.Game = (() => {
         const photos = album.items.slice(start, start + pageSize);
         const albumItems = photos.map((item, index) => `<figure class="album-item ${item.className || ""}"><button class="album-item__open" type="button" data-album-index="${start + index}"><img src="${item.src}" alt="${item.alt}" /></button><figcaption>${item.caption}</figcaption></figure>`).join("");
         const isLastPage = start + pageSize >= album.items.length;
-        card.innerHTML = `<h2>${album.title}</h2><div class="album">${albumItems}</div><p class="album-page-number">Página ${page + 1} de ${Math.ceil(album.items.length / pageSize)}</p><button class="continue-button" type="button" data-album-next>${isLastPage ? "Leer mi carta" : "Siguiente página"}</button>`;
+        const totalPages = Math.ceil(album.items.length / pageSize);
+        card.innerHTML = `<h2>${album.title}</h2><div class="album">${albumItems}</div><nav class="album-pagination" aria-label="Páginas del álbum"><button class="continue-button album-pagination__previous" type="button" data-album-previous aria-label="Página anterior" title="Página anterior" ${page === 0 ? "disabled" : ""}>&lt;</button><p class="album-page-number">Página ${page + 1} de ${totalPages}</p><button class="continue-button album-pagination__next" type="button" data-album-next aria-label="${isLastPage ? "Leer mi carta" : "Siguiente página"}" title="${isLastPage ? "Leer mi carta" : "Siguiente página"}">&gt;</button></nav>`;
         card.querySelectorAll("[data-album-index]").forEach((button) => button.addEventListener("click", () => {
           const item = album.items[Number(button.dataset.albumIndex)];
           photoDialogImage.src = item.src;
@@ -57,6 +58,13 @@ window.Game = (() => {
             if (onRestart) onRestart(); else draw();
           } else {
             page += 1;
+            showPage();
+          }
+        });
+        const previousButton = card.querySelector("[data-album-previous]");
+        previousButton.addEventListener("click", () => {
+          if (page > 0) {
+            page -= 1;
             showPage();
           }
         });

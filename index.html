@@ -34,6 +34,11 @@
           <button type="submit">Comenzar</button>
           <p class="terminal-form__feedback" data-password-feedback></p>
         </form>
+        <dialog class="terminal-error-dialog" data-password-error-dialog>
+          <p>[ ACCESO DENEGADO ]</p>
+          <h2>CONTRASEÑA INCORRECTA</h2>
+          <button type="button" data-password-retry>Intentar de nuevo</button>
+        </dialog>
       </section>
     </template>
 
@@ -49,6 +54,7 @@
     <template id="gate-template">
       <section class="hero hero--gate">
         <h1 data-gate-title>Para Lau, mi amocito de parte de Diego....</h1>
+        <p class="audio-notice">♫ Antes de comenzar, sube un poquito el volumen: esta página tiene música.</p>
         <button class="enter-button" type="button" data-enter>Comenzar</button>
         <form class="gate-question level-card" data-question-form hidden>
           <h2 class="gate-question__title" data-question></h2>
@@ -96,10 +102,10 @@
     <template id="final-letter-template">
       <section class="final-letter">
         <article class="final-letter__paper">
-          <p class="final-letter__salutation">Para Lau, mi amocito:</p>
-          <p>Este pequeño álbum apenas guarda unos cuantos de los recuerdos que más quiero contigo.</p>
+          <p class="final-letter__salutation">Lau:</p>
+          <p>Traté de resumir nuestro año en este pequeño álbum, pero la verdad fue muy difícil. Hemos pasado por tantas aventuras juntos; hemos conocido nuevos países, estados y ciudades juntos. Nos hemos complementado tanto el uno al otro: ahora tu música es mi música y mi música es la tuya.</p>
           <p>Gracias por cada risa, cada viaje, cada baile, cada canción y por hacer que cualquier lugar se sienta especial si estás conmigo.</p>
-          <p>Quiero seguir llenando nuestra historia de momentos, fotos y aventuras. Te amo del 1 al 10&nbsp;000… y todavía me quedo corto.</p>
+          <p>Quiero seguir llenando nuestra historia de momentos, fotos y aventuras.</p>
           <p class="final-letter__signature">Con amor,<br />Diego</p>
           <img class="final-letter__sticker" src="assets/images/stickers/viaje-venecia.png" alt="" />
           <button class="continue-button" type="button" data-final-restart>Volver a empezar</button>
