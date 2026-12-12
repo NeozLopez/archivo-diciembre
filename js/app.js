@@ -88,12 +88,20 @@
     window.Game.start(root, data.levels, data.album, showFinalLetter);
   }
 
+  function showAlbum() {
+    window.scrollTo(0, 0);
+    shell.classList.remove("site-shell--terminal");
+    root.replaceChildren();
+    root.append(document.querySelector("#game-template").content.cloneNode(true));
+    window.Game.start(root, data.levels, data.album, showFinalLetter, true);
+  }
+
   function showFinalLetter() {
     window.scrollTo(0, 0);
     shell.classList.remove("site-shell--terminal");
     root.replaceChildren();
     root.append(document.querySelector("#final-letter-template").content.cloneNode(true));
-    root.querySelector("[data-final-restart]").addEventListener("click", () => showGate(true));
+    root.querySelector("[data-final-restart]").addEventListener("click", showAlbum);
   }
 
   function showGate(showQuestionImmediately = false) {

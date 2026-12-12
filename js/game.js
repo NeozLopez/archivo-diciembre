@@ -8,7 +8,7 @@ window.Game = (() => {
     }
     return copy;
   };
-  function start(root, levels, album, onRestart) {
+  function start(root, levels, album, onRestart, startWithAlbum = false) {
     let complete = [];
     const orderedLevels = levels;
     const card = root.querySelector("[data-level-card]");
@@ -110,7 +110,11 @@ window.Game = (() => {
         }
       });
     };
-    draw();
+    if (startWithAlbum) {
+      renderAlbum();
+    } else {
+      draw();
+    }
   }
   return { start };
 })();
